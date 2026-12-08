@@ -6,6 +6,14 @@ Full version history for the ActronQue Indigo Plugin.
 
 ---
 
+## v0.6.59 — Dead Zone Sensor Fix
+- Fixed `getSystemStatus` crashing (`TypeError: argument of type 'NoneType' is not iterable`) when Actron returns `null` for a zone, e.g. when a zone sensor has died or its battery is flat. The whole poll was lost, including main device states
+- That zone is now skipped; the main device and other zones keep updating
+- Its zone device is put in Indigo's error state **No sensor data** (with a warning in the log) so stale temperatures aren't trusted; cleared automatically once data returns
+- Missing or `null` sensor entries in a zone no longer cause an error
+
+---
+
 ## v0.6.58 — Command Reliability
 - Commands that fail (network error, timeout, non-JSON or non-ack reply) are retried in place with back-off: 2, 4, 8, 15s, up to 5 attempts or 45s
 - `sendingCommand` is always cleared, so one failed command can no longer hold up status polling
